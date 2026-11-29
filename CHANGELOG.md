@@ -27,3 +27,10 @@
 - Genuine Ghidra navigation/read-back, UNKNOWN state and register/address-space isolation.
 - Independent JVM saved-project reopen acceptance for original v1 and v2 fixtures.
 - Input/endpoint/replacement rejection tests and scoped capability declarations.
+
+## Foundation handoff — 2026-11-29
+
+- Finalized the current experimental milestone, delivery/status documentation and a
+  dedicated Windows validation handoff. No full-roadmap completion or official release.
+- Prepared source and macOS ARM64 engineering artifacts with commit/hash manifests;
+  dedicated Windows host and positive native rr acceptance remain outstanding.

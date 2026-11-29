@@ -3,6 +3,9 @@
 UNIT-47 execution recording, deterministic replay and memory-provenance research framework.
 Experimental foundation, **not an official release**. MIT licensed.
 
+Current milestone finalized for handoff: [delivery status](docs/HANDOFF.md) and
+[next Windows-server acceptance](docs/WINDOWS-VALIDATION.md).
+
 The Rust workspace implements versioned synthetic traces, deterministic state reconstruction,
 checkpoint navigation and conservative observed memory provenance. Schema v2 adds explicit
 process/address-space scope, map/unmap and declared observation coverage; v1 remains readable.
@@ -24,7 +27,7 @@ cargo install --path crates/thanos-cli --locked
 
 The installed command is `thanos`; before installation use `cargo run -p thanos-cli --`.
 CI runs on Linux/macOS/Windows and has a separate bounded libFuzzer/AddressSanitizer job.
-See the [acceptance report](docs/ACCEPTANCE-003-009.md) for actual results and limitations.
+See the [current acceptance report](docs/ACCEPTANCE-010-011.md) for actual results and limitations.
 
 ## Investigate original fixtures
 
