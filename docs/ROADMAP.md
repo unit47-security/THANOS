@@ -8,7 +8,7 @@ Completion requires the listed evidence; code presence alone does not validate a
 | 1 | CH-00 foundation | MIT Rust workspace, governance, build | Complete locally |
 | 2 | CH-01 trace core | Versioned deterministic format, integrity, rejection tests | Complete; v1 retained |
 | 3 | Initial CH-03 replay/provenance | Synthetic replay, divergence, bounded observed history | Complete; extended tests pass on macOS/Ubuntu |
-| 4 | GitHub and cross-platform CI | Public code; green Linux/macOS/Windows build and tests | Repository created; final publication/hosted CI validation in progress |
+| 4 | GitHub and cross-platform CI | Public code; green Linux/macOS/Windows build and tests | Complete: public repository; Linux/macOS/Windows quality jobs and Linux fuzz job passed |
 | 5 | Format robustness | Fuzz target, bounded campaign, ambiguous-input and limit tests | Complete for the documented bounded campaign; not a general security proof |
 | 6 | Extended trace core | Explicit processes/spaces, map/unmap, observation coverage | Implemented and tested as schema v2; v1 remains readable |
 | 7 | Checkpoint navigation | Verified checkpoint resumes; forward/backward modeled navigation equal to linear replay | Implemented and tested; no native reverse execution |

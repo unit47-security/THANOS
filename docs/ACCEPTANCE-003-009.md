@@ -94,8 +94,40 @@ Code published at https://github.com/unit47-security/THANOS using the UNIT-47 co
 Git CLI had no HTTPS credential. The published code tree at abf1258 matches the local
 code candidate. The initial hosted run passed Linux/macOS; Windows caught CRLF checkout
 conversion of the hashed original.txt artifact. Added .gitattributes to preserve evidence
-bytes (rather than changing the expected SHA-256). A corrected hosted run is in progress.
+bytes (rather than changing the expected SHA-256). The corrected hosted run passed all jobs.
 No tag or official release.
 
 The reproducible scripts/validate_cli.py passed 15 macOS release CLI invocations plus two
 byte-identical repeat replays. Full actual JSON is in validation/macos-cli.json.
+
+
+### Final hosted CI evidence
+
+Validated code/configuration commit: `605fa388fa2bceb7c677a1b0b60d2d3e3c333097`.
+[GitHub Actions run 46235244991](https://github.com/unit47-security/THANOS/actions/runs/46235244991)
+completed successfully:
+
+| Job | Result |
+| --- | --- |
+| Ubuntu quality | PASS: formatting (workspace and fuzz), Clippy, 28 tests, release build and CLI checks |
+| macOS quality | PASS: formatting (workspace and fuzz), Clippy, 28 tests, release build and CLI checks |
+| Windows quality | PASS: formatting (workspace and fuzz), Clippy, 28 tests, release build and CLI checks |
+| Linux libFuzzer/ASan | PASS: 10100 runs in 31 seconds; observed RSS 464 MiB; no detected crash |
+
+Machine-readable observations: [github-ci.json](validation/github-ci.json),
+[macos-cli.json](validation/macos-cli.json), [ubuntu-summary.json](validation/ubuntu-summary.json).
+The Ubuntu acceptance runner passed 15 commands and repeatability checks; all **13**
+host-independent result hashes match macOS exactly (doctor/backend availability excluded).
+The original scoped fixture generator reproduced the committed fixture without a diff.
+
+Final updates after that validated commit are documentation/evidence only and use `[skip ci]`
+to avoid repeating unchanged code checks. The local-only engineering history is preserved
+on branch `local/mission-003-009`; local `main` follows the connector-published GitHub history.
+
+## Scope conclusion
+
+Points **3–8** meet their stated bounded acceptance gates. Point **9** has recording adapter
+code, an original executable fixture and genuine failure-path evidence, but its successful
+native recording gate is **not complete** on the provided EC2 host. Capability declarations
+remain false for validated rr recording/replay. No official release, tag, new EC2 instance
+or speculative module beyond point 9 was created.
