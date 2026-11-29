@@ -98,7 +98,42 @@ remaining positive gate. Capability flags for validated rr replay remain false.
 
 ## Platform/publication evidence
 
-Updated Ubuntu and hosted CI results are recorded here after completion. Core/display-plan
-unit tests are portable; the genuine external Ghidra integration is validated only on the
+Ubuntu tests, Clippy and release build all passed. The native comparison command returned
+exit 2 because the prior failed recording has no success manifest; it created no comparison
+artifact. The source archive was SHA-256
+`9503eb8a39384cdaccbcf4070fb129adc8c41b27572aabd4f05753f9a967e801`.
+See [Ubuntu result](validation/phase-10-11-ubuntu.json).
+
+Core/display-plan unit tests are portable; the genuine external Ghidra integration is validated only on the
 specific macOS/Ghidra/JDK configuration above. CI smoke checks display-plan creation and
 Python endpoint validation; it does not pretend to run external Ghidra or rr.
+
+
+### Hosted CI completed
+
+Code/configuration commit `22475fb6230c5b3e38b98ae4385bd0a1289e859e` passed
+[GitHub Actions run 46237289700](https://github.com/unit47-security/THANOS/actions/runs/46237289700):
+
+| Job | Observed result |
+| --- | --- |
+| Ubuntu quality | PASS: 36 Rust tests; Python endpoint unit; formatting, Clippy, release build and CLI/display-plan smoke checks |
+| macOS quality | PASS: 36 Rust tests; Python endpoint unit; formatting, Clippy, release build and CLI/display-plan smoke checks |
+| Windows quality | PASS: 36 Rust tests; Python endpoint unit; formatting, Clippy, release build and CLI/display-plan smoke checks |
+| Linux parser/model fuzz | PASS: 12441 runs in 31 seconds; no detected failure |
+
+[Machine-readable CI evidence](validation/phase-10-11-ci.json). The fuzz job exercises the
+existing parser/model harness, not native rr subprocesses or Ghidra network code. Final
+report-only updates use `[skip ci]`; the validated runtime/configuration code is unchanged.
+
+## Remaining gates and sequence
+
+- Complete positive native recording and two independent native replays on a PMU-capable
+  Linux host. Keep whole-state/register equivalence and cursor export unclaimed until tested.
+- The real Ghidra import/navigation/reopen gate is complete only for the documented original
+  modeled fixtures/configuration; rr-native import and mid-transaction disconnect recovery
+  remain unfinished.
+- QEMU, large-trace storage and evidence-qualified causal analysis remain the subsequent
+  roadmap stages. This milestone implements no speculative version of those modules while
+  the prior native gate remains unresolved.
+- No official release or tag, new paid cloud instance, unknown target execution or global
+  machine/security setting change was performed.

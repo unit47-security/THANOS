@@ -1,0 +1,57 @@
+{
+  "source_archive_sha256": "9503eb8a39384cdaccbcf4070fb129adc8c41b27572aabd4f05753f9a967e801",
+  "quality": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "code": 0
+    }
+  ],
+  "native_replay_attempt": {
+    "code": 2,
+    "result": {
+      "error": "I/O: No such file or directory (os error 2)",
+      "exit_code": 2
+    },
+    "comparison_artifact_exists": false
+  },
+  "pmu_sources": [
+    "software",
+    "power",
+    "uprobe",
+    "breakpoint",
+    "tracepoint",
+    "kprobe",
+    "msr"
+  ]
+}

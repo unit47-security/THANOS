@@ -1,0 +1,30 @@
+{
+  "validated_commit": "22475fb6230c5b3e38b98ae4385bd0a1289e859e",
+  "run_id": 46237289700,
+  "url": "https://github.com/unit47-security/THANOS/actions/runs/46237289700",
+  "jobs": [
+    {
+      "name": "fuzz",
+      "conclusion": "success",
+      "fuzzer_summary": "Done 12441 runs in 31 second(s)"
+    },
+    {
+      "name": "quality (ubuntu-latest)",
+      "conclusion": "success",
+      "rust_tests_passed": 36,
+      "python_endpoint_unit_passed": true
+    },
+    {
+      "name": "quality (windows-latest)",
+      "conclusion": "success",
+      "rust_tests_passed": 36,
+      "python_endpoint_unit_passed": true
+    },
+    {
+      "name": "quality (macos-latest)",
+      "conclusion": "success",
+      "rust_tests_passed": 36,
+      "python_endpoint_unit_passed": true
+    }
+  ]
+}
