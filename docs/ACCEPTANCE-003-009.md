@@ -59,7 +59,10 @@ Rust 1.91.1 and official Ubuntu GCC/binutils/rr packages were extracted locally;
 package installation, sysctl, IAM, security-group, firewall or SSH changes were made.
 
 The initial transferred candidate passed cargo test (26 tests), Clippy with -D warnings
-and release build. Final candidate validation and JSON command results are recorded below.
+and release build. The final source archive (local code commit 0326cde) passed formatting,
+Clippy with -D warnings, all 28 tests, and release build. Its tar.gz SHA-256 is
+`99879e55202bf883a2ce8cbc781dcaab21f7fe379af678962cc861ef771c3ffa`.
+Final JSON command results are recorded below.
 Exact source snapshots are identified by SHA-256 in the local/remote work evidence.
 
 ### Actual native rr attempt
@@ -87,4 +90,12 @@ host exposing the required PMU is needed; no new paid EC2 instance was created.
 
 ## Final publication and CI
 
-Pending final candidate publication and hosted CI results. No tag or official release.
+Code published at https://github.com/unit47-security/THANOS using the UNIT-47 connector;
+Git CLI had no HTTPS credential. The published code tree at abf1258 matches the local
+code candidate. The initial hosted run passed Linux/macOS; Windows caught CRLF checkout
+conversion of the hashed original.txt artifact. Added .gitattributes to preserve evidence
+bytes (rather than changing the expected SHA-256). A corrected hosted run is in progress.
+No tag or official release.
+
+The reproducible scripts/validate_cli.py passed 15 macOS release CLI invocations plus two
+byte-identical repeat replays. Full actual JSON is in validation/macos-cli.json.

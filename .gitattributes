@@ -1,0 +1,5 @@
+# Source text has consistent checkouts on every platform.
+* text=auto eol=lf
+# Evidence bytes must never be rewritten by Git line-ending conversion.
+fixtures/** -text
+fuzz/corpus/** -text

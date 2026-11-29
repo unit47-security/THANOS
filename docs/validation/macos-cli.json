@@ -1,0 +1,712 @@
+{
+  "platform": "Darwin arm64",
+  "repeated_replay_identical": true,
+  "commands": [
+    {
+      "arguments": [
+        "doctor"
+      ],
+      "exit_code": 0,
+      "result": {
+        "backends": [
+          "synthetic-v1",
+          "synthetic-v2"
+        ],
+        "ghidra": "not_implemented",
+        "host_arch": "aarch64",
+        "host_os": "macos",
+        "native_recording": "original_fixture_only_experimental",
+        "qemu": "not_implemented",
+        "rr": {
+          "host_supported": false,
+          "implemented": true,
+          "reason": "fixture recorder requires Linux x86_64",
+          "recording_e2e_passed": false,
+          "rr_available": false,
+          "rr_version": null
+        },
+        "schema_versions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "arguments": [
+        "trace",
+        "validate",
+        "fixtures/fixture.trace",
+        "--artifact",
+        "fixtures/original.txt"
+      ],
+      "exit_code": 0,
+      "result": {
+        "artifact_verified": true,
+        "events": 4,
+        "schema_version": 1,
+        "valid": true
+      }
+    },
+    {
+      "arguments": [
+        "trace",
+        "validate",
+        "fixtures/scoped.trace",
+        "--artifact",
+        "fixtures/original.txt"
+      ],
+      "exit_code": 0,
+      "result": {
+        "artifact_verified": true,
+        "events": 16,
+        "schema_version": 2,
+        "valid": true
+      }
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/fixture.trace"
+      ],
+      "exit_code": 0,
+      "result": {
+        "last_event": 12,
+        "state": {
+          "memory": {
+            "4096": 66
+          },
+          "registers": {
+            "1": {
+              "r0": 1
+            }
+          }
+        },
+        "unknown_observations": 0
+      }
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/fixture.trace",
+        "--until",
+        "12"
+      ],
+      "exit_code": 0,
+      "result": {
+        "last_event": 12,
+        "state": {
+          "memory": {
+            "4096": 66
+          },
+          "registers": {
+            "1": {
+              "r0": 1
+            }
+          }
+        },
+        "unknown_observations": 0
+      }
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/scoped.trace"
+      ],
+      "exit_code": 0,
+      "result": {
+        "applied_events": 16,
+        "checkpoint_used": null,
+        "last_event": 22,
+        "state": {
+          "mappings": {
+            "1": [
+              {
+                "address": 4096,
+                "execute": true,
+                "length": 1,
+                "read": true,
+                "write": true
+              },
+              {
+                "address": 4097,
+                "execute": true,
+                "length": 1,
+                "read": true,
+                "write": true
+              },
+              {
+                "address": 4098,
+                "execute": true,
+                "length": 14,
+                "read": true,
+                "write": true
+              }
+            ],
+            "2": [
+              {
+                "address": 4096,
+                "execute": true,
+                "length": 16,
+                "read": true,
+                "write": true
+              }
+            ]
+          },
+          "memory": {
+            "1": {
+              "4098": 67
+            },
+            "2": {
+              "4096": 90
+            }
+          },
+          "registers": {
+            "1": {
+              "1": {
+                "r0": 1
+              }
+            },
+            "2": {
+              "1": {
+                "r0": 9
+              }
+            }
+          }
+        },
+        "unknown_observations": 2
+      }
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/scoped.trace",
+        "--until",
+        "13"
+      ],
+      "exit_code": 0,
+      "result": {
+        "applied_events": 7,
+        "checkpoint_used": null,
+        "last_event": 13,
+        "state": {
+          "mappings": {
+            "1": [
+              {
+                "address": 4096,
+                "execute": true,
+                "length": 16,
+                "read": true,
+                "write": true
+              }
+            ],
+            "2": [
+              {
+                "address": 4096,
+                "execute": true,
+                "length": 16,
+                "read": true,
+                "write": true
+              }
+            ]
+          },
+          "memory": {
+            "1": {
+              "4096": 65,
+              "4097": 68,
+              "4098": 67
+            }
+          },
+          "registers": {
+            "1": {
+              "1": {
+                "r0": 1
+              }
+            }
+          }
+        },
+        "unknown_observations": 0
+      }
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/scoped.trace",
+        "--until",
+        "13",
+        "--from-checkpoint"
+      ],
+      "exit_code": 0,
+      "result": {
+        "applied_events": 1,
+        "checkpoint_used": 12,
+        "last_event": 13,
+        "state": {
+          "mappings": {
+            "1": [
+              {
+                "address": 4096,
+                "execute": true,
+                "length": 16,
+                "read": true,
+                "write": true
+              }
+            ],
+            "2": [
+              {
+                "address": 4096,
+                "execute": true,
+                "length": 16,
+                "read": true,
+                "write": true
+              }
+            ]
+          },
+          "memory": {
+            "1": {
+              "4096": 65,
+              "4097": 68,
+              "4098": 67
+            }
+          },
+          "registers": {
+            "1": {
+              "1": {
+                "r0": 1
+              }
+            }
+          }
+        },
+        "unknown_observations": 0
+      }
+    },
+    {
+      "arguments": [
+        "replay",
+        "navigate",
+        "fixtures/scoped.trace",
+        "--events",
+        "22,10,13,12"
+      ],
+      "exit_code": 0,
+      "result": {
+        "navigation": [
+          {
+            "applied_events": 10,
+            "checkpoint_used": 12,
+            "last_event": 22,
+            "state": {
+              "mappings": {
+                "1": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 1,
+                    "read": true,
+                    "write": true
+                  },
+                  {
+                    "address": 4097,
+                    "execute": true,
+                    "length": 1,
+                    "read": true,
+                    "write": true
+                  },
+                  {
+                    "address": 4098,
+                    "execute": true,
+                    "length": 14,
+                    "read": true,
+                    "write": true
+                  }
+                ],
+                "2": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ]
+              },
+              "memory": {
+                "1": {
+                  "4098": 67
+                },
+                "2": {
+                  "4096": 90
+                }
+              },
+              "registers": {
+                "1": {
+                  "1": {
+                    "r0": 1
+                  }
+                },
+                "2": {
+                  "1": {
+                    "r0": 9
+                  }
+                }
+              }
+            },
+            "unknown_observations": 2
+          },
+          {
+            "applied_events": 0,
+            "checkpoint_used": 10,
+            "last_event": 10,
+            "state": {
+              "mappings": {
+                "1": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ],
+                "2": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ]
+              },
+              "memory": {
+                "1": {
+                  "4096": 65,
+                  "4097": 66,
+                  "4098": 67
+                }
+              },
+              "registers": {
+                "1": {
+                  "1": {
+                    "r0": 1
+                  }
+                }
+              }
+            },
+            "unknown_observations": 0
+          },
+          {
+            "applied_events": 1,
+            "checkpoint_used": 12,
+            "last_event": 13,
+            "state": {
+              "mappings": {
+                "1": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ],
+                "2": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ]
+              },
+              "memory": {
+                "1": {
+                  "4096": 65,
+                  "4097": 68,
+                  "4098": 67
+                }
+              },
+              "registers": {
+                "1": {
+                  "1": {
+                    "r0": 1
+                  }
+                }
+              }
+            },
+            "unknown_observations": 0
+          },
+          {
+            "applied_events": 0,
+            "checkpoint_used": 12,
+            "last_event": 12,
+            "state": {
+              "mappings": {
+                "1": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ],
+                "2": [
+                  {
+                    "address": 4096,
+                    "execute": true,
+                    "length": 16,
+                    "read": true,
+                    "write": true
+                  }
+                ]
+              },
+              "memory": {
+                "1": {
+                  "4096": 65,
+                  "4097": 68,
+                  "4098": 67
+                }
+              },
+              "registers": {
+                "1": {
+                  "1": {
+                    "r0": 1
+                  }
+                }
+              }
+            },
+            "unknown_observations": 0
+          }
+        ],
+        "prefix_fully_verified": true
+      }
+    },
+    {
+      "arguments": [
+        "memory",
+        "history",
+        "fixtures/scoped.trace",
+        "--space",
+        "1",
+        "--address",
+        "0x1000",
+        "--length",
+        "3"
+      ],
+      "exit_code": 0,
+      "result": {
+        "address": 4096,
+        "address_space": 1,
+        "capacity": 1024,
+        "entries": [
+          {
+            "address": 4096,
+            "bytes": null,
+            "event": 1,
+            "evidence": "map_starts_unknown_lifetime",
+            "length": 16,
+            "process": 1,
+            "thread": 1
+          },
+          {
+            "address": 4096,
+            "bytes": [
+              65,
+              66,
+              67
+            ],
+            "event": 10,
+            "evidence": "observed_write",
+            "length": 3,
+            "process": 1,
+            "thread": 1
+          },
+          {
+            "address": 4097,
+            "bytes": [
+              68
+            ],
+            "event": 12,
+            "evidence": "observed_write",
+            "length": 1,
+            "process": 1,
+            "thread": 1
+          },
+          {
+            "address": 4097,
+            "bytes": null,
+            "event": 14,
+            "evidence": "unmap_invalidates_origin",
+            "length": 1,
+            "process": 1,
+            "thread": 1
+          },
+          {
+            "address": 4097,
+            "bytes": null,
+            "event": 15,
+            "evidence": "map_starts_unknown_lifetime",
+            "length": 1,
+            "process": 1,
+            "thread": 1
+          },
+          {
+            "address": 4096,
+            "bytes": null,
+            "event": 19,
+            "evidence": "missing_write_evidence",
+            "length": 1,
+            "process": 1,
+            "thread": 1
+          }
+        ],
+        "length": 3,
+        "truncated": false
+      }
+    },
+    {
+      "arguments": [
+        "provenance",
+        "fixtures/scoped.trace",
+        "--event",
+        "13"
+      ],
+      "exit_code": 0,
+      "result": {
+        "address_space": 1,
+        "causal_inference": false,
+        "event": 13,
+        "history_truncated": false,
+        "origins": [
+          {
+            "address": 4096,
+            "candidate_write_event": null,
+            "evidence": "observed_write_in_declared_complete_order",
+            "observed": 65,
+            "write_event": 10,
+            "writer_process": 1,
+            "writer_thread": 1
+          },
+          {
+            "address": 4097,
+            "candidate_write_event": null,
+            "evidence": "observed_write_in_declared_complete_order",
+            "observed": 68,
+            "write_event": 12,
+            "writer_process": 1,
+            "writer_thread": 1
+          },
+          {
+            "address": 4098,
+            "candidate_write_event": null,
+            "evidence": "observed_write_in_declared_complete_order",
+            "observed": 67,
+            "write_event": 10,
+            "writer_process": 1,
+            "writer_thread": 1
+          }
+        ],
+        "process": 1
+      }
+    },
+    {
+      "arguments": [
+        "provenance",
+        "fixtures/scoped.trace",
+        "--event",
+        "16"
+      ],
+      "exit_code": 0,
+      "result": {
+        "address_space": 1,
+        "causal_inference": false,
+        "event": 16,
+        "history_truncated": false,
+        "origins": [
+          {
+            "address": 4097,
+            "candidate_write_event": null,
+            "evidence": "new_mapping_without_write_origin",
+            "observed": 68,
+            "write_event": null,
+            "writer_process": null,
+            "writer_thread": null
+          }
+        ],
+        "process": 1
+      }
+    },
+    {
+      "arguments": [
+        "memory",
+        "history",
+        "fixtures/fixture.trace",
+        "--address",
+        "0x1000"
+      ],
+      "exit_code": 0,
+      "result": {
+        "capacity": 1024,
+        "truncated": false,
+        "writes": [
+          {
+            "address": 4096,
+            "bytes": [
+              65
+            ],
+            "event": 10,
+            "thread": 1
+          },
+          {
+            "address": 4096,
+            "bytes": [
+              66
+            ],
+            "event": 12,
+            "thread": 1
+          }
+        ]
+      }
+    },
+    {
+      "arguments": [
+        "provenance",
+        "fixtures/fixture.trace",
+        "--event",
+        "11"
+      ],
+      "exit_code": 0,
+      "result": {
+        "causal_inference": false,
+        "event": 11,
+        "history_truncated": false,
+        "origins": [
+          {
+            "address": 4096,
+            "evidence": "observed_write_in_recorded_order",
+            "observed": 65,
+            "write_event": 10
+          }
+        ]
+      }
+    },
+    {
+      "arguments": [
+        "rr",
+        "probe",
+        "--rr",
+        "/nonexistent-thanos-rr"
+      ],
+      "exit_code": 0,
+      "result": {
+        "host_supported": false,
+        "implemented": true,
+        "reason": "fixture recorder requires Linux x86_64",
+        "recording_e2e_passed": false,
+        "rr_available": false,
+        "rr_version": null
+      }
+    }
+  ]
+}
