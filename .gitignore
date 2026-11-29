@@ -1,0 +1,10 @@
+/target/
+*.tmp
+.DS_Store
+/fuzz/target/
+/fuzz/artifacts/
+/fuzz/corpus/trace/*
+!/fuzz/corpus/trace/v1
+!/fuzz/corpus/trace/v2
+!/fuzz/corpus/trace/empty-object
+/work/

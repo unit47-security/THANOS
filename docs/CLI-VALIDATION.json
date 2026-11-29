@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-29",
+  "host": "Darwin arm64",
+  "repeat_replay_identical": true,
+  "results": [
+    {
+      "command": [
+        "target/release/thanos",
+        "doctor",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "backend": "synthetic-v1",
+        "ghidra": "not_implemented",
+        "host_arch": "aarch64",
+        "host_os": "macos",
+        "native_recording": false,
+        "qemu": "not_implemented",
+        "rr": "not_implemented",
+        "schema_version": 1
+      }
+    },
+    {
+      "command": [
+        "target/release/thanos",
+        "trace",
+        "validate",
+        "fixtures/fixture.trace",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "artifact_verified": false,
+        "events": 4,
+        "valid": true
+      }
+    },
+    {
+      "command": [
+        "target/release/thanos",
+        "trace",
+        "validate",
+        "fixtures/fixture.trace",
+        "--artifact",
+        "fixtures/original.txt",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "artifact_verified": true,
+        "events": 4,
+        "valid": true
+      }
+    },
+    {
+      "command": [
+        "target/release/thanos",
+        "replay",
+        "fixtures/fixture.trace",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "last_event": 12,
+        "state": {
+          "memory": {
+            "4096": 66
+          },
+          "registers": {
+            "1": {
+              "r0": 1
+            }
+          }
+        },
+        "unknown_observations": 0
+      }
+    },
+    {
+      "command": [
+        "target/release/thanos",
+        "replay",
+        "fixtures/fixture.trace",
+        "--until",
+        "12",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "last_event": 12,
+        "state": {
+          "memory": {
+            "4096": 66
+          },
+          "registers": {
+            "1": {
+              "r0": 1
+            }
+          }
+        },
+        "unknown_observations": 0
+      }
+    },
+    {
+      "command": [
+        "target/release/thanos",
+        "memory",
+        "history",
+        "fixtures/fixture.trace",
+        "--address",
+        "0x1000",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "capacity": 1024,
+        "truncated": false,
+        "writes": [
+          {
+            "address": 4096,
+            "bytes": [
+              65
+            ],
+            "event": 10,
+            "thread": 1
+          },
+          {
+            "address": 4096,
+            "bytes": [
+              66
+            ],
+            "event": 12,
+            "thread": 1
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "target/release/thanos",
+        "provenance",
+        "fixtures/fixture.trace",
+        "--event",
+        "11",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": {
+        "causal_inference": false,
+        "event": 11,
+        "history_truncated": false,
+        "origins": [
+          {
+            "address": 4096,
+            "evidence": "observed_write_in_recorded_order",
+            "observed": 65,
+            "write_event": 10
+          }
+        ]
+      }
+    }
+  ]
+}

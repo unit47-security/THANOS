@@ -1,0 +1,19 @@
+[package]
+name = "thanos-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[dependencies]
+thanos-rr = { path = "../thanos-rr" }
+serde_json.workspace = true
+thanos-core = { path = "../thanos-core" }
+thanos-trace = { path = "../thanos-trace" }
+thanos-replay = { path = "../thanos-replay" }
+thanos-provenance = { path = "../thanos-provenance" }
+[[bin]]
+name = "thanos"
+path = "src/main.rs"
+
+[dev-dependencies]
+serde.workspace = true

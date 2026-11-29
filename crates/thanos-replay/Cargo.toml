@@ -1,0 +1,10 @@
+[package]
+name = "thanos-replay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[dependencies]
+serde.workspace = true
+thanos-core = { path = "../thanos-core" }
+thanos-trace = { path = "../thanos-trace" }

@@ -1,0 +1,21 @@
+[package]
+name = "thanos-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+[package.metadata]
+cargo-fuzz = true
+[dependencies]
+libfuzzer-sys = "0.4"
+thanos-core = { path = "../crates/thanos-core" }
+thanos-trace = { path = "../crates/thanos-trace" }
+thanos-replay = { path = "../crates/thanos-replay" }
+thanos-provenance = { path = "../crates/thanos-provenance" }
+[[bin]]
+name = "trace"
+path = "fuzz_targets/trace.rs"
+test = false
+doc = false
+bench = false
+[workspace]
+members = ["."]
