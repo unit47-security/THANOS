@@ -61,8 +61,7 @@ thanos rr verify NEW_DIRECTORY --json
 
 Only our built-in, original ELF fixture can be launched. It modifies one stack byte and
 writes `AB\n`. Recording needs rr, GNU timeout, ptrace and working PMU access. A failed
-record leaves diagnostics and **no success manifest**. Successful native replay/export is
-not implemented. Do not interpret executable availability as validated backend capability.
+record leaves diagnostics and **no success manifest**. Native replay comparison is implemented but not yet validated successfully on the available PMU-less host. Do not interpret executable availability as validated backend capability.
 
 [Roadmap table](docs/ROADMAP.md) · [architecture](docs/ARCHITECTURE.md) ·
 [v1 format](docs/TRACE-FORMAT.md) · [v2 format](docs/TRACE-FORMAT-V2.md) ·
@@ -72,3 +71,21 @@ not implemented. Do not interpret executable availability as validated backend c
 **UNIT-47 IS EVERYONE.**
 
 *Build freely. Think independently. Share openly.*
+
+
+## Ghidra Trace RMI and native replay comparison
+
+```sh
+thanos rr replay-compare TRUSTED_RECORDING --rr /usr/bin/rr --output NEW_COMPARISON --json
+thanos ghidra plan fixtures/scoped.trace --output NEW_PLAN.json --register-map r0=RAX --json
+```
+
+The native comparison starts two independent rr processes, but requires a successful rr
+recording; that prerequisite remains blocked on the current server. Equal fixture output
+is not whole-memory/register equivalence. [rr details](integrations/rr/README.md).
+
+The [Ghidra adapter](integrations/ghidra/README.md) exports modeled observations via genuine
+Trace RMI. Real navigation, UNKNOWN memory, register/space isolation and a saved-project
+reopen passed on Ghidra 12.1.4/JDK 21/macOS ARM64. This does not import native rr execution.
+[Current acceptance](docs/ACCEPTANCE-010-011.md). QEMU, large-trace storage and inferred
+causal analysis remain later phases; no speculative advanced module is claimed complete.

@@ -1,1 +1,15 @@
-{"backend":"ghidra","implemented":false,"e2e_passed":false,"record":false,"replay":false,"export":false,"navigate":false}
+{
+  "backend": "ghidra",
+  "implemented": true,
+  "e2e_passed": true,
+  "record": false,
+  "replay": false,
+  "export": true,
+  "navigate": true,
+  "scope": "modeled v1/v2 observations; 64-bit little-endian display layout",
+  "validated_ghidra": "12.1.4",
+  "validated_host": "macOS arm64",
+  "native_rr_import": false,
+  "saved_project_reopen_validated": true,
+  "transaction_disconnect_recovery_validated": false
+}

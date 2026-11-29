@@ -1,8 +1,9 @@
 # Integration contracts — design only
 
-QEMU and Ghidra remain design-only. rr now has experimental original-fixture recording
+QEMU remains design-only. Ghidra now has a validated bounded modeled-state Trace RMI exporter
+(see integrations/ghidra/README.md). rr has experimental original-fixture recording
 code (`implemented: true`), but its successful-recording gate remains false after the
-Ubuntu test failed. No backend reports `e2e_passed: true`.
+Ubuntu test failed. Ghidra reports a scoped RMI export/navigation E2E pass; native rr validation stays false.
 Doctor never infers operational capability from an executable's presence. These contracts
 are proposed THANOS interfaces, not implemented backend APIs. Native trace import is
 rejected by schema v1's synthetic backend gate.
@@ -69,7 +70,7 @@ than wrap). Unknown bytes must remain unknown in Ghidra. Timeline selection navi
 observations; it does not execute the target. Initial capability is export/navigation,
 not live record/replay. E2E gate: connect to real Ghidra, export original fixture, navigate
 snapshots 10/11/12 and read back 0x41/0x41/0x42 with exact thread/register mapping; rollback
-on disconnect and validate saved/reopened trace. No claim of a completed connection.
+on disconnect and validate saved/reopened trace. The implemented bounded subset and actual connection results are documented below.
 
 Sources: [TraceRmiService](https://ghidra.re/ghidra_docs/api/ghidra/app/services/TraceRmiService.html),
 [official Python client](https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Debug/Debugger-rmi-trace/src/main/py/src/ghidratrace/client.py).
@@ -104,3 +105,14 @@ replay/export is deliberately outside this implementation.
 Flag references: [official record implementation](https://github.com/rr-debugger/rr/blob/master/src/RecordCommand.cc),
 [official replay implementation](https://github.com/rr-debugger/rr/blob/master/src/ReplayCommand.cc).
 Actual acceptance is pinned to the tested installed version, not inferred from upstream master.
+
+
+## Current points 10–11 implementation
+
+The earlier contracts are the design baseline. Implemented subsets and actual tests now
+live in integrations/rr/README.md and integrations/ghidra/README.md. Native replay comparison
+code uses two independent processes and compares only declared stdout/exit observations;
+no successful native execution is claimed on the PMU-less host. Ghidra's actual RMI
+export/navigation and independent saved-project reopen passed on macOS ARM64, Ghidra 12.1.4
+and JDK 21. These imported sources are synthetic v1/v2 observations, not rr-native traces.
+See ACCEPTANCE-010-011.md for the exact evidence and unfinished cursor/native-state work.

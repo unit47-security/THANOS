@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "case": "tampered_trace",
+      "exit_code": 1,
+      "expected_failure": "Rust trace/plan validation failed",
+      "no_success_artifact": true
+    },
+    {
+      "case": "invalid_register_map",
+      "exit_code": 1,
+      "expected_failure": "Rust trace/plan validation failed",
+      "no_success_artifact": true
+    },
+    {
+      "case": "connection_refused",
+      "exit_code": 1,
+      "expected_failure": "ConnectionRefusedError",
+      "no_success_artifact": true
+    }
+  ]
+}

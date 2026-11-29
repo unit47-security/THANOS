@@ -32,3 +32,17 @@ not a cgroup disk/RSS limit. Its post-run file verifier rejects symlinks/special
 caps artifact sizes. Failed directories contain diagnostics/partial artifacts and should be
 reviewed before cleanup. No privileged configuration change or arbitrary target execution
 is performed automatically. Tool availability alone never passes the recording E2E gate.
+
+
+Native replay comparison consumes trusted self-generated rr recordings, clones verified
+artifacts, and launches rr twice with isolated working directories. SHA-256 is not producer
+authentication; a manifest/fixture hash does not sandbox forged native event streams.
+No untrusted native stream was executed during this milestone. Positive native replay
+acceptance remains blocked by absent hardware counters.
+
+Ghidra export uses only literal loopback endpoints and a matching external client package.
+The source is validated and replayed before connection. Data maps to an explicit display
+layout; it does not become evidence of real CPU execution. UNKNOWN bytes are tagged unknown
+and are never read back as current known evidence. The acceptance creates isolated settings,
+cache, temp and project directories; it does not change an existing user project or bind a
+public RMI port. Register mappings are explicit, bounded and validated before RMI creation.

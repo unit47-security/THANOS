@@ -18,6 +18,7 @@ jobs:
       - run: cargo fmt --manifest-path fuzz/Cargo.toml --all -- --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
+      - run: python -m unittest discover -s integrations/ghidra/tests -v
       - run: cargo build --workspace --release --locked
       - run: cargo run -p thanos-cli -- doctor --json
       - run: cargo run -p thanos-cli -- trace validate fixtures/fixture.trace --artifact fixtures/original.txt --json
@@ -29,6 +30,8 @@ jobs:
       - run: cargo run -p thanos-cli -- replay navigate fixtures/scoped.trace --events 22,10,13,12 --json
       - run: cargo run -p thanos-cli -- memory history fixtures/scoped.trace --space 1 --address 0x1000 --length 3 --json
       - run: cargo run -p thanos-cli -- provenance fixtures/scoped.trace --event 13 --json
+      - name: Validate Ghidra display plans (no external Ghidra runtime)
+        run: cargo run -p thanos-cli -- ghidra plan fixtures/scoped.trace --output ghidra-plan.json --register-map r0=RAX --json
   fuzz:
     runs-on: ubuntu-latest
     timeout-minutes: 15

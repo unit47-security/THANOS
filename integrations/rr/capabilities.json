@@ -1,1 +1,18 @@
-{"backend":"rr","implemented":true,"record_fixture_code":true,"record":false,"recording_validated":false,"e2e_passed":false,"replay":false,"export":false,"navigate":false}
+{
+  "backend": "rr",
+  "implemented": true,
+  "record_fixture_code": true,
+  "record": false,
+  "recording_validated": false,
+  "e2e_passed": false,
+  "replay": false,
+  "export": false,
+  "navigate": false,
+  "replay_compare_code": true,
+  "replay_validated": false,
+  "compared_fields": [
+    "backend_exit_code",
+    "fixture_stdout_bytes_and_sha256"
+  ],
+  "memory_register_equivalence_verified": false
+}

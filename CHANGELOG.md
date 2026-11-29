@@ -18,3 +18,12 @@
 - Experimental original-fixture rr recorder, manifests and artifact verification.
 - libFuzzer/AddressSanitizer harness and cross-platform/scoped CI checks.
 - Ubuntu native recorder attempt fails explicitly at perf hardware-counter access.
+
+## Unreleased — native replay and Ghidra integration
+
+- Experimental two-process native rr replay comparison with immutable input checks and
+  explicitly limited stdout/exit observations; native success gate remains blocked by PMU.
+- Validated Rust Ghidra display plans and official Python Trace RMI transport.
+- Genuine Ghidra navigation/read-back, UNKNOWN state and register/address-space isolation.
+- Independent JVM saved-project reopen acceptance for original v1 and v2 fixtures.
+- Input/endpoint/replacement rejection tests and scoped capability declarations.

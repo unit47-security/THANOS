@@ -8,3 +8,6 @@
 !/fuzz/corpus/trace/v2
 !/fuzz/corpus/trace/empty-object
 /work/
+
+__pycache__/
+*.pyc

@@ -109,3 +109,43 @@ fn scoped_cli_navigation_and_range_history() {
     ]);
     assert_eq!(o.status.code(), Some(2));
 }
+
+#[test]
+fn ghidra_plan_is_explicit_and_does_not_replace_existing_evidence() {
+    let dir = std::env::temp_dir().join(format!("thanos-ghidra-plan-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let path = dir.join("plan.json");
+    let name = path.to_str().unwrap();
+    let o = cli(&[
+        "ghidra",
+        "plan",
+        &fixture(),
+        "--output",
+        name,
+        "--register-map",
+        "r0=RAX",
+        "--json",
+    ]);
+    assert!(o.status.success(), "{:?}", o);
+    let report: serde_json::Value = serde_json::from_slice(&o.stdout).unwrap();
+    assert_eq!(report["rmi_export_performed"], false);
+    let before = std::fs::read(&path).unwrap();
+    let plan: serde_json::Value = serde_json::from_slice(&before).unwrap();
+    assert_eq!(plan["register_map"]["r0"], "RAX");
+    let o = cli(&["ghidra", "plan", &fixture(), "--output", name, "--json"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert_eq!(std::fs::read(&path).unwrap(), before);
+    let missing = dir.join("missing-recording");
+    let out = dir.join("replays");
+    let o = cli(&[
+        "rr",
+        "replay-compare",
+        missing.to_str().unwrap(),
+        "--output",
+        out.to_str().unwrap(),
+        "--json",
+    ]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(!out.exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}

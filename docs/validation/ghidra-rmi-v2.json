@@ -1,0 +1,257 @@
+{
+  "real_trace_rmi": true,
+  "real_navigation": true,
+  "checks": [
+    {
+      "event": 22,
+      "result": {
+        "active_snap": 22,
+        "view_snap": 22,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4096",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          {
+            "space": "space_2",
+            "address": "4096",
+            "state": "KNOWN",
+            "value": 90
+          }
+        ],
+        "registers": [
+          {
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers",
+            "value_hex": "1"
+          },
+          {
+            "name": "RAX",
+            "space": "Processes[2].Threads[1].Stack[0].Registers",
+            "value_hex": "9"
+          }
+        ],
+        "trace_saved": true
+      }
+    },
+    {
+      "event": 13,
+      "result": {
+        "active_snap": 13,
+        "view_snap": 13,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4096",
+            "state": "KNOWN",
+            "value": 65
+          },
+          {
+            "space": "space_1",
+            "address": "4097",
+            "state": "KNOWN",
+            "value": 68
+          },
+          {
+            "space": "space_1",
+            "address": "4098",
+            "state": "KNOWN",
+            "value": 67
+          }
+        ],
+        "registers": [
+          {
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers",
+            "value_hex": "1"
+          }
+        ],
+        "trace_saved": true
+      }
+    },
+    {
+      "event": 16,
+      "result": {
+        "active_snap": 16,
+        "view_snap": 16,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4097",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        ],
+        "registers": [
+          {
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers",
+            "value_hex": "1"
+          }
+        ],
+        "trace_saved": true
+      }
+    },
+    {
+      "event": 10,
+      "result": {
+        "active_snap": 10,
+        "view_snap": 10,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4096",
+            "state": "KNOWN",
+            "value": 65
+          },
+          {
+            "space": "space_2",
+            "address": "4096",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        ],
+        "registers": [
+          {
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers",
+            "value_hex": "1"
+          }
+        ],
+        "trace_saved": true
+      }
+    }
+  ],
+  "harness_sha256": "7940cdf96ba5e661d4f95fe18711ff7685648940d29bf404a17f8cfe7b1870ab",
+  "client_sha256": "5749b889c99ae2e2ed4ff31c547ea4401641918b12eb2bea01251032bc5753fc",
+  "server_sha256": "74263464f2ad787d59733411e7983955cd7fb10b0c0871e809255fe62f04cf28",
+  "thanos_binary_sha256": "81afe7521a6b63c59d07db933f10b2de4cbc9ed75f048ff4122faa1cab2ce1de",
+  "ghidra_version": "12.1.4",
+  "source_sha256": "52b60782c88794fb9aeddf486ccb322ae23146081a00c87f920c066e0a1a3f95",
+  "reopened_checks": [
+    {
+      "event": 22,
+      "result": {
+        "active_snap": 22,
+        "view_snap": 22,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4096",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          {
+            "space": "space_2",
+            "address": "4096",
+            "state": "KNOWN",
+            "value": 90
+          }
+        ],
+        "registers": [
+          {
+            "value_hex": "1",
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers"
+          },
+          {
+            "value_hex": "9",
+            "name": "RAX",
+            "space": "Processes[2].Threads[1].Stack[0].Registers"
+          }
+        ],
+        "trace_saved": true
+      }
+    },
+    {
+      "event": 13,
+      "result": {
+        "active_snap": 13,
+        "view_snap": 13,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4096",
+            "state": "KNOWN",
+            "value": 65
+          },
+          {
+            "space": "space_1",
+            "address": "4097",
+            "state": "KNOWN",
+            "value": 68
+          },
+          {
+            "space": "space_1",
+            "address": "4098",
+            "state": "KNOWN",
+            "value": 67
+          }
+        ],
+        "registers": [
+          {
+            "value_hex": "1",
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers"
+          }
+        ],
+        "trace_saved": true
+      }
+    },
+    {
+      "event": 16,
+      "result": {
+        "active_snap": 16,
+        "view_snap": 16,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4097",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        ],
+        "registers": [
+          {
+            "value_hex": "1",
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers"
+          }
+        ],
+        "trace_saved": true
+      }
+    },
+    {
+      "event": 10,
+      "result": {
+        "active_snap": 10,
+        "view_snap": 10,
+        "memory": [
+          {
+            "space": "space_1",
+            "address": "4096",
+            "state": "KNOWN",
+            "value": 65
+          },
+          {
+            "space": "space_2",
+            "address": "4096",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        ],
+        "registers": [
+          {
+            "value_hex": "1",
+            "name": "RAX",
+            "space": "Processes[1].Threads[1].Stack[0].Registers"
+          }
+        ],
+        "trace_saved": true
+      }
+    }
+  ],
+  "saved_project_reopened_in_independent_jvm": true
+}

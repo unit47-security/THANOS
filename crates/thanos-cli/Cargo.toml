@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 [dependencies]
+thanos-ghidra = { path = "../thanos-ghidra" }
 thanos-rr = { path = "../thanos-rr" }
 serde_json.workspace = true
 thanos-core = { path = "../thanos-core" }

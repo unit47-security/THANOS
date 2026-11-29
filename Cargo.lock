@@ -164,6 +164,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thanos-core",
+ "thanos-ghidra",
  "thanos-provenance",
  "thanos-replay",
  "thanos-rr",
@@ -176,6 +177,17 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "thiserror",
+]
+
+[[package]]
+name = "thanos-ghidra"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thanos-core",
+ "thanos-replay",
+ "thanos-trace",
 ]
 
 [[package]]

@@ -52,3 +52,20 @@ backend errors and never emits a successful recording manifest. Native fixture e
 and recording require Linux x86-64; the modeled engine remains portable Rust.
 
 See TRACE-FORMAT-V2.md and ACCEPTANCE-003-009.md for current semantics, tests and status.
+
+
+## Native replay comparison and Ghidra display bridge
+
+`thanos-rr::replay_compare` verifies the native recording, clones its input artifacts and
+supervises two independent native replay processes. It certifies only the explicitly
+compared fixture output/exit observations, and only after a genuine successful run; the
+available host cannot yet pass that gate. It does not populate the modeled event schema.
+
+`thanos-ghidra` is a seventh crate. It validates source v1/v2 traces and reconstructs bounded
+frame states through the existing replay engines. A Python adapter uses the matching
+Ghidra-distributed ghidratrace client. Every address space gets a distinct RAM overlay;
+register banks are separated by process/thread, with optional explicit display mappings.
+UNKNOWN state survives gaps/unmaps. The Java acceptance talks to real Ghidra services and
+checks active coordinates and program-view snapshots, not just a locally fabricated JSON.
+A second independent JVM verifies persisted trace navigation. Ghidra is a renderer of
+modeled evidence here, not an implementation of native CPU replay.

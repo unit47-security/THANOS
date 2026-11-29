@@ -325,6 +325,159 @@ pub fn verify_recording(output: &Path) -> Result<Manifest> {
     }
     Ok(manifest)
 }
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct Observation {
+    pub backend_exit_code: i32,
+    pub stdout_sha256: String,
+    pub stdout_bytes: usize,
+    pub stderr_sha256: String,
+}
+#[derive(Debug, Serialize)]
+pub struct Comparison {
+    pub comparison_version: u32,
+    pub recording_manifest_sha256: String,
+    pub rr_version: String,
+    pub observations: Vec<Observation>,
+    pub equivalent: bool,
+    pub compared_fields: Vec<String>,
+    pub memory_register_equivalence_verified: bool,
+}
+/// Pure comparison of collected observations, not evidence that a replay ran.
+pub fn observations_equivalent(a: &Observation, b: &Observation) -> bool {
+    a.backend_exit_code == 0
+        && b.backend_exit_code == 0
+        && a.stdout_sha256 == b.stdout_sha256
+        && a.stdout_bytes == b.stdout_bytes
+}
+fn copy_native(source: &Path, destination: &Path, files: &[Artifact]) -> Result<()> {
+    fs::create_dir(destination)?;
+    for file in files {
+        let relative = Path::new(&file.path);
+        if relative.is_absolute()
+            || relative
+                .components()
+                .any(|c| !matches!(c, std::path::Component::Normal(_)))
+        {
+            return Err(invalid("unsafe native artifact path"));
+        }
+        let to = destination.join(relative);
+        if let Some(parent) = to.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::copy(source.join(relative), to)?;
+    }
+    Ok(())
+}
+/// Two independent rr processes, isolated native-trace copies, and immutable source checks.
+/// Restricted to recordings of our original fixture. Does not claim memory/register equality.
+pub fn replay_compare(rr: &Path, recording: &Path, output: &Path) -> Result<Comparison> {
+    let manifest = verify_recording(recording)?;
+    let p = probe(rr);
+    if !p.host_supported || !p.rr_available {
+        return Err(invalid(p.reason));
+    }
+    let version = p.rr_version.ok_or_else(|| invalid("missing rr version"))?;
+    if version != manifest.rr_version {
+        return Err(invalid("record/replay rr version mismatch"));
+    }
+    let rr = fs::canonicalize(rr)?;
+    let recording = fs::canonicalize(recording)?;
+    let parent = output
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    let name = output
+        .file_name()
+        .ok_or_else(|| invalid("invalid replay output path"))?;
+    let prospective = fs::canonicalize(parent)?.join(name);
+    if prospective.starts_with(&recording) {
+        return Err(invalid(
+            "replay output must be outside the immutable recording",
+        ));
+    }
+    fs::create_dir(&prospective)?;
+    let output = fs::canonicalize(&prospective)?;
+    let manifest_hash = sha256(&fs::read(recording.join("manifest.json"))?);
+    let mut observations = Vec::new();
+    for number in 1..=2 {
+        verify_recording(&recording)?;
+        if sha256(&fs::read(recording.join("manifest.json"))?) != manifest_hash {
+            return Err(invalid("recording manifest changed"));
+        }
+        let root = output.join(format!("replay-{number}"));
+        fs::create_dir(&root)?;
+        let native = root.join("native");
+        copy_native(&recording.join("native"), &native, &manifest.native_files)?;
+        let mut copied = Vec::new();
+        collect(&native, &native, &mut copied, &mut 0)?;
+        if serde_json::to_vec(&copied).map_err(|e| invalid(e.to_string()))?
+            != serde_json::to_vec(&manifest.native_files).map_err(|e| invalid(e.to_string()))?
+        {
+            return Err(invalid("replay copy integrity mismatch"));
+        }
+        let mut command = Command::new("/usr/bin/timeout");
+        command
+            .args(["--signal=TERM", "--kill-after=2s", "30s"])
+            .arg(&rr)
+            .args(["replay", "-a"])
+            .arg(&native)
+            .current_dir(&root);
+        let (code, stdout, stderr) = run(command, &root, "replay", 30)?;
+        let observation = Observation {
+            backend_exit_code: code,
+            stdout_sha256: sha256(&stdout),
+            stdout_bytes: stdout.len(),
+            stderr_sha256: sha256(&stderr),
+        };
+        let evidence =
+            serde_json::to_vec_pretty(&observation).map_err(|e| invalid(e.to_string()))?;
+        fs::write(root.join("observation.json"), evidence)?;
+        if code != 0 {
+            return Err(invalid(format!(
+                "native replay {number} failed with code {code}: {}",
+                String::from_utf8_lossy(&stderr)
+                    .chars()
+                    .take(2000)
+                    .collect::<String>()
+            )));
+        }
+        if stdout != MESSAGE.as_bytes() {
+            return Err(invalid(format!(
+                "native replay {number}: fixture stdout divergence"
+            )));
+        }
+        observations.push(observation);
+        verify_recording(&recording)?;
+        if sha256(&fs::read(recording.join("manifest.json"))?) != manifest_hash {
+            return Err(invalid("recording manifest changed during replay"));
+        }
+    }
+    let equivalent = observations_equivalent(&observations[0], &observations[1]);
+    if !equivalent {
+        return Err(invalid("independent native replay observations diverged"));
+    }
+    let report = Comparison {
+        comparison_version: 1,
+        recording_manifest_sha256: manifest_hash,
+        rr_version: version,
+        observations,
+        equivalent,
+        compared_fields: vec![
+            "backend_exit_code".into(),
+            "fixture_stdout_bytes_and_sha256".into(),
+        ],
+        memory_register_equivalence_verified: false,
+    };
+    let bytes = serde_json::to_vec_pretty(&report).map_err(|e| invalid(e.to_string()))?;
+    let pending = output.join("comparison.pending");
+    let mut file = File::create(&pending)?;
+    file.write_all(&bytes)?;
+    file.sync_all()?;
+    fs::rename(pending, output.join("comparison.json"))?;
+    Ok(report)
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -342,5 +495,31 @@ mod tests {
         let p = probe(Path::new("/nonexistent-thanos-rr"));
         assert!(!p.rr_available);
         assert!(!p.recording_e2e_passed);
+    }
+    #[test]
+    fn comparison_is_limited_to_declared_observations() {
+        let a = Observation {
+            backend_exit_code: 0,
+            stdout_sha256: sha256(b"AB\n"),
+            stdout_bytes: 3,
+            stderr_sha256: sha256(b"diagnostic A"),
+        };
+        let mut b = a.clone();
+        b.stderr_sha256 = sha256(b"diagnostic B");
+        assert!(observations_equivalent(&a, &b));
+        b.stdout_sha256 = sha256(b"AC\n");
+        assert!(!observations_equivalent(&a, &b));
+        b = a.clone();
+        b.backend_exit_code = 1;
+        assert!(!observations_equivalent(&a, &b));
+    }
+    #[test]
+    fn absent_recording_cannot_start_or_certify_replay() {
+        assert!(replay_compare(
+            Path::new("/nonexistent-rr"),
+            Path::new("/nonexistent-recording"),
+            Path::new("/nonexistent-replay-output")
+        )
+        .is_err());
     }
 }
