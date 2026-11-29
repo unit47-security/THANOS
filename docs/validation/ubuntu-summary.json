@@ -1,0 +1,188 @@
+{
+  "platform": "Linux x86_64",
+  "source_sha256": "99879e55202bf883a2ce8cbc781dcaab21f7fe379af678962cc861ef771c3ffa",
+  "quality": [
+    {
+      "args": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "code": 0
+    }
+  ],
+  "tests_passed": 28,
+  "cli_commands_passed": 15,
+  "repeated_replay_identical": true,
+  "portable_results": [
+    {
+      "arguments": [
+        "trace",
+        "validate",
+        "fixtures/fixture.trace",
+        "--artifact",
+        "fixtures/original.txt"
+      ],
+      "result_sha256": "cae4b282a87c2b44e6dbccf0d4df7ae1b2d7a15310809a315ca5e24a863028c1"
+    },
+    {
+      "arguments": [
+        "trace",
+        "validate",
+        "fixtures/scoped.trace",
+        "--artifact",
+        "fixtures/original.txt"
+      ],
+      "result_sha256": "144b17b3be3374f2b9cf6e38a9808f6a4f5257041c2468042b9abd56b1ad7a5b"
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/fixture.trace"
+      ],
+      "result_sha256": "c0f8a4e8473a6496c41303838421baeed87fa1abe2bc23f2062fe91bd949e56a"
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/fixture.trace",
+        "--until",
+        "12"
+      ],
+      "result_sha256": "c0f8a4e8473a6496c41303838421baeed87fa1abe2bc23f2062fe91bd949e56a"
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/scoped.trace"
+      ],
+      "result_sha256": "2b5730729a946202b1616f8ada47bae91963e4b65cb30c37c47b24e1daf0457f"
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/scoped.trace",
+        "--until",
+        "13"
+      ],
+      "result_sha256": "1d547f6504e22f65cdfaf6a2f101c4044a597ba35ddd7fc8cabb44b2757cb5e2"
+    },
+    {
+      "arguments": [
+        "replay",
+        "fixtures/scoped.trace",
+        "--until",
+        "13",
+        "--from-checkpoint"
+      ],
+      "result_sha256": "566c9e44a503979d21fb61025131999e730ef0bb9dd714d115239dfcd3c372a8"
+    },
+    {
+      "arguments": [
+        "replay",
+        "navigate",
+        "fixtures/scoped.trace",
+        "--events",
+        "22,10,13,12"
+      ],
+      "result_sha256": "d81491f5dc256bcb070b3ad89ab35b8bb06d0106e4836d6086d9c1ce35633c7d"
+    },
+    {
+      "arguments": [
+        "memory",
+        "history",
+        "fixtures/scoped.trace",
+        "--space",
+        "1",
+        "--address",
+        "0x1000",
+        "--length",
+        "3"
+      ],
+      "result_sha256": "4a1be8dbdf73706c84b77d783adb90f8c94b9b548c304583cd5993b2e5c5f60e"
+    },
+    {
+      "arguments": [
+        "provenance",
+        "fixtures/scoped.trace",
+        "--event",
+        "13"
+      ],
+      "result_sha256": "b82ef4b7028bbb4413bf04ad507c6a3212196d054862f7543cf45f57079556fb"
+    },
+    {
+      "arguments": [
+        "provenance",
+        "fixtures/scoped.trace",
+        "--event",
+        "16"
+      ],
+      "result_sha256": "f25feee303d8d9ca3c9fe49aea98b1b6319011292c81c345955fe208a988817d"
+    },
+    {
+      "arguments": [
+        "memory",
+        "history",
+        "fixtures/fixture.trace",
+        "--address",
+        "0x1000"
+      ],
+      "result_sha256": "c3622ee0f01cfc09b5ace8cb8905368d6d1f941342e591ea2e4cafddc979c9d2"
+    },
+    {
+      "arguments": [
+        "provenance",
+        "fixtures/fixture.trace",
+        "--event",
+        "11"
+      ],
+      "result_sha256": "32b27ea7ee9c541adff930295cf57a8ed39330d89cb1cbba7ccf6c83321c4c32"
+    }
+  ],
+  "native_recording": {
+    "exit_code": 2,
+    "result": {
+      "error": "invalid trace: rr record failed with code 1: [FATAL ./src/PerfCounters.cc:312:start_counter()] Permission denied to use 'perf_event_open'; are hardware perf events available? See https://github.com/rr-debugger/rr/wiki/Will-rr-work-on-my-system\n",
+      "exit_code": 2
+    },
+    "success_manifest_exists": false
+  },
+  "matches_macos_portable_results": true
+}
